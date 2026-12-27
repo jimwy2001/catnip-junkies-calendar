@@ -1,75 +1,228 @@
-<!DOCTYPE html>
-<html class="img-no-display"><head>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no, width=device-width">
-<link rel="shortcut icon" href="#">
-<title>Hello! Welcome to Synology Web Station!</title>
-<style>
-html {
-    height: 100%;
-    overflow: auto;
-	padding: 0;
-    margin: 0;  
-}
-body {
-    height: 100%;
-	padding: 0;
-    margin: 0;
-}
-div#outer {
-    display: table;
-    height: 100%;
-    width: 100%;
-}
-div#inner {
-    display: table-cell;
-    text-align: center;
-    vertical-align: middle;
-}
-div#container {
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-    min-width: 800px;
-    min-height: 580px;
-}
-img {
-    width: 500px;
-    height: 330px;
-    margin: 30px 0;
-}
-p#header {
-    font-family: Roboto-Medium;
-    font-size: 28px;
-    color: #323C46;
-    text-align: center;
-    line-height: 36px;
-    margin-top: 0;
-    margin-bottom: 12px;
-}
-p#paragraph {
-    font-family: Roboto-Regular;
-    font-size: 13px;
-    color: #323C46;
-    text-align: center;
-    line-height: 20px;
-	margin: 0 auto;
-}
 
-</style>
-</head>
-<body>
-    <div id="outer">
-        <div id="inner">
-            <div id="container">
-				<div>
-                <img src="web_images/illus_webstation_enabled.jpg"/>
-                <p id="header">Your website is not set up yet.</p>
-                <p id="paragraph">Web Station has been enabled. To learn more about hosting a website, refer to the "Web Station" section of DSM Help.</p>
-				</div>
-			</div>
+        <!DOCTYPE html>
+        <html>
+        <head>
+        <meta charset="UTF-8">
+        <style>
+            body { background-color: #000; color: #fff; font-family: 'Helvetica', Arial, sans-serif; margin: 0; padding: 20px; padding-bottom: 80px; overflow-x: hidden; }
+            table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+            th { text-align: left; font-size: 14px; color: #888; font-weight: bold; text-transform: uppercase; padding-bottom: 15px; border-bottom: 1px solid #333; }
+            tr { border-bottom: 1px solid #222; }
+            td { padding: 25px 0; vertical-align: middle }
+            .clickable { color: #00FFFF !important; font-weight: bold; cursor: pointer; text-decoration: none; font-size: 16px; }
+            .clickable:hover { text-decoration: underline; }
+            .location { color: #888 !important; font-size: 16px; font-weight: bold; text-align: left; white-space: normal; word-wrap: break-word; }
+            
+            .modal { display: none; position: fixed; z-index: 99; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.8); }
+            .modal-content { background-color: #fff; color: #000; margin: 10% auto; padding: 30px; border-radius: 8px; width: 90%; max-width: 500px; position: relative; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+            .close { position: absolute; top: 10px; right: 15px; font-size: 28px; cursor: pointer; color: #aaa; }
+            .modal-title { color: #000; font-size: 22px; font-weight: bold; margin-bottom: 15px; display: block; text-align: center; }
+            .modal-details { font-size: 16px; line-height: 1.6; }
+
+            .pagination { text-align: center; margin-top: 30px; padding-bottom: 50px; }
+            .page-btn { background: transparent; color: #00FFFF; border: 1px solid #00FFFF; padding: 10px 20px; margin: 0 5px; cursor: pointer; font-weight: bold; border-radius: 4px; text-transform: uppercase; font-size: 14px; }
+            .page-btn:hover { background: #00FFFF; color: #000; }
+            .page-btn:disabled { border-color: #444; color: #444; cursor: not-allowed; }
+            .page-info { color: #888; font-size: 14px; margin: 0 15px; font-weight: bold; }
+
+            @media screen and (max-width: 600px) {
+                table, thead, tbody, th, td, tr { display: block; }
+                thead tr { position: absolute; top: -9999px; left: -9999px; }
+                tr { border-bottom: 2px solid #333; padding: 15px 0; }
+                td { border: none; position: relative; padding: 5px 0 !important; width: 100% !important; }
+                .location { padding-left: 0; margin-top: 5px; font-size: 14px; }
+                .clickable { font-size: 18px; }
+            }
+        </style>
+        </head>
+        <body>
+        <h1 style="font-size: 36px; font-weight: bold; text-transform: uppercase; margin-bottom: 30px; letter-spacing: 2px;">Events</h1>
+      
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">DATE</th>
+                    <th style="width: 40%;">EVENT</th>
+                    <th style="width: 30%;">LOCATION</th>
+                </tr>
+            </thead>
+            <tbody>
+        
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Nursing home NYE celebration" data-date="Thursday, Dec 31 @ 3:00PM" data-loc="44 Willow Pond Cir, Medway, MA 02053" data-desc="">Thursday, Dec 31 @ 3:00PM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Nursing home NYE celebration" data-date="Thursday, Dec 31 @ 3:00PM" data-loc="44 Willow Pond Cir, Medway, MA 02053" data-desc="">Nursing home NYE celebration</span></td>
+                <td class="location">44 Willow Pond Cir, Medway, MA 02053</td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Westiew country living" data-date="Monday, Feb 8 @ 4:00PM" data-loc="" data-desc="">Monday, Feb 8 @ 4:00PM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Westiew country living" data-date="Monday, Feb 8 @ 4:00PM" data-loc="" data-desc="">Westiew country living</span></td>
+                <td class="location"></td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Westview Health Care Center" data-date="Tuesday, Feb 9 @ 3:00PM" data-loc="150 ware road, Dayville ct" data-desc="">Tuesday, Feb 9 @ 3:00PM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Westview Health Care Center" data-date="Tuesday, Feb 9 @ 3:00PM" data-loc="150 ware road, Dayville ct" data-desc="">Westview Health Care Center</span></td>
+                <td class="location">150 ware road, Dayville ct</td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Imago art gallery" data-date="Sunday, Feb 21 @ 12:00AM" data-loc="" data-desc="">Sunday, Feb 21 @ 12:00AM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Imago art gallery" data-date="Sunday, Feb 21 @ 12:00AM" data-loc="" data-desc="">Imago art gallery</span></td>
+                <td class="location"></td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="New Haven St Patrick’s day parade" data-date="Sunday, Mar 14 @ 1:30PM" data-loc="Granite Square Parking Garage, 690 State Street, New Haven CT 06511" data-desc="">Sunday, Mar 14 @ 1:30PM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="New Haven St Patrick’s day parade" data-date="Sunday, Mar 14 @ 1:30PM" data-loc="Granite Square Parking Garage, 690 State Street, New Haven CT 06511" data-desc="">New Haven St Patrick’s day parade</span></td>
+                <td class="location">Granite Square Parking Garage, 690 State Street, New Haven CT 06511</td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Brimfield north" data-date="Saturday, May 29 @ 1:00AM" data-loc="Hopkinton fair grounds contppncuck nh" data-desc="">Saturday, May 29 @ 1:00AM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Brimfield north" data-date="Saturday, May 29 @ 1:00AM" data-loc="Hopkinton fair grounds contppncuck nh" data-desc="">Brimfield north</span></td>
+                <td class="location">Hopkinton fair grounds contppncuck nh</td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Seekonk Pride" data-date="Sunday, Jun 13 @ 1:00PM" data-loc="" data-desc="">Sunday, Jun 13 @ 1:00PM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Seekonk Pride" data-date="Sunday, Jun 13 @ 1:00PM" data-loc="" data-desc="">Seekonk Pride</span></td>
+                <td class="location"></td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Outdoor senior center concert" data-date="Tuesday, Jul 13 @ 6:04PM" data-loc="Sudbury Senior Center 40 Fairbank Rd. Sudbury, MA 01776" data-desc="">Tuesday, Jul 13 @ 6:04PM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Outdoor senior center concert" data-date="Tuesday, Jul 13 @ 6:04PM" data-loc="Sudbury Senior Center 40 Fairbank Rd. Sudbury, MA 01776" data-desc="">Outdoor senior center concert</span></td>
+                <td class="location">Sudbury Senior Center 40 Fairbank Rd. Sudbury, MA 01776</td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Blessing of the fleet procession" data-date="Sunday, Jul 25 @ 12:00PM" data-loc="High street Town Dock fishermen’s lot, Stonington, Ct" data-desc="">Sunday, Jul 25 @ 12:00PM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Blessing of the fleet procession" data-date="Sunday, Jul 25 @ 12:00PM" data-loc="High street Town Dock fishermen’s lot, Stonington, Ct" data-desc="">Blessing of the fleet procession</span></td>
+                <td class="location">High street Town Dock fishermen’s lot, Stonington, Ct</td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Sun retreat" data-date="Saturday, Jul 31 @ 1:00AM" data-loc="Dennis port" data-desc="">Saturday, Jul 31 @ 1:00AM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Sun retreat" data-date="Saturday, Jul 31 @ 1:00AM" data-loc="Dennis port" data-desc="">Sun retreat</span></td>
+                <td class="location">Dennis port</td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Campground Dennis port ma" data-date="Sunday, Aug 1 @ 7:00PM" data-loc="Same as last year.  I need to look it up." data-desc="">Sunday, Aug 1 @ 7:00PM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Campground Dennis port ma" data-date="Sunday, Aug 1 @ 7:00PM" data-loc="Same as last year.  I need to look it up." data-desc="">Campground Dennis port ma</span></td>
+                <td class="location">Same as last year.  I need to look it up.</td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="New Jersey state fair" data-date="Wednesday, Aug 11 @ 1:00AM" data-loc="" data-desc="">Wednesday, Aug 11 @ 1:00AM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="New Jersey state fair" data-date="Wednesday, Aug 11 @ 1:00AM" data-loc="" data-desc="">New Jersey state fair</span></td>
+                <td class="location"></td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Erie county Fair" data-date="Monday, Aug 16 @ 1:00AM" data-loc="Erie county fair grounds" data-desc="">Monday, Aug 16 @ 1:00AM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Erie county Fair" data-date="Monday, Aug 16 @ 1:00AM" data-loc="Erie county fair grounds" data-desc="">Erie county Fair</span></td>
+                <td class="location">Erie county fair grounds</td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Halloween in killingly" data-date="Saturday, Oct 23 @ 4:15PM" data-loc="Davis park again" data-desc="">Saturday, Oct 23 @ 4:15PM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Halloween in killingly" data-date="Saturday, Oct 23 @ 4:15PM" data-loc="Davis park again" data-desc="">Halloween in killingly</span></td>
+                <td class="location">Davis park again</td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Halloween party" data-date="Thursday, Oct 28 @ 5:00PM" data-loc="" data-desc="">Thursday, Oct 28 @ 5:00PM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Halloween party" data-date="Thursday, Oct 28 @ 5:00PM" data-loc="" data-desc="">Halloween party</span></td>
+                <td class="location"></td>
+            </tr>
+            
+            <tr>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Wareham Veterans Day" data-date="Thursday, Nov 11 @ 10:00AM" data-loc="" data-desc="">Thursday, Nov 11 @ 10:00AM</span></td>
+                <td><span class="clickable" onclick="openModal(this)" data-title="Wareham Veterans Day" data-date="Thursday, Nov 11 @ 10:00AM" data-loc="" data-desc="">Wareham Veterans Day</span></td>
+                <td class="location"></td>
+            </tr>
+            
+            </tbody>
+        </table>
+
+        <div class="pagination">
+            <button id="prevBtn" class="page-btn" onclick="changePage(-1)">Previous</button>
+            <span id="pageInfo" class="page-info"></span>
+            <button id="nextBtn" class="page-btn" onclick="changePage(1)">Next</button>
         </div>
-    </div>
-</body>
-</html>
+
+        <div id="myModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeModal()">×</span>
+                <div style="text-align: center; margin-bottom: 10px;">
+                    <span style="color: #888; font-size: 14px; font-weight: bold; text-transform: uppercase;">More Info:</span>
+                </div>
+                <span id="m-title" class="modal-title"></span>
+                <div class="modal-details">
+                    <p>🕒 <span id="m-date"></span></p>
+                    <p>📍 <a id="m-map-link" href="#" target="_blank" style="color:#00FFFF; text-decoration:none; font-weight:bold;">
+                        <span id="m-loc"></span>
+                    </a></p>
+                    <div id="m-desc-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            var currentPage = 1;
+            var rowsPerPage = 10; 
+            var rows = document.querySelectorAll('tbody tr');
+
+            function sendHeight() {
+                var height = document.body.scrollHeight;
+                window.parent.postMessage({ 'frameHeight': height }, '*');
+            }
+    
+            function showPage(page) {
+                var start = (page - 1) * rowsPerPage;
+                var end = start + rowsPerPage;
+                rows.forEach((row, index) => {
+                    row.style.display = (index >= start && index < end) ? '' : 'none';
+                });
+                document.getElementById('pageInfo').innerText = "Page " + page + " of " + Math.ceil(rows.length / rowsPerPage);
+                document.getElementById('prevBtn').disabled = (page === 1);
+                document.getElementById('nextBtn').disabled = (page === Math.ceil(rows.length / rowsPerPage) || rows.length === 0);
+                
+                if (rows.length <= rowsPerPage) {
+                    document.querySelector('.pagination').style.display = 'none';
+                }
+                setTimeout(sendHeight, 100); 
+            }
+
+            function changePage(step) {
+                currentPage += step;
+                showPage(currentPage);
+                window.scrollTo(0,0);
+            }
+            
+            window.onload = sendHeight;
+            window.onresize = sendHeight;
+
+            function openModal(el) {
+                var locText = el.getAttribute('data-loc');
+                var mapUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(locText);
+                
+                document.getElementById('m-title').innerText = el.getAttribute('data-title');
+                document.getElementById('m-date').innerText = el.getAttribute('data-date');
+                document.getElementById('m-loc').innerText = locText;
+                document.getElementById('m-desc-container').innerHTML = el.getAttribute('data-desc');
+                document.getElementById('m-map-link').href = mapUrl;
+                
+                document.getElementById('myModal').style.display = "block";
+            }
+            
+            function closeModal() {
+                document.getElementById('myModal').style.display = "none";
+            }
+
+            showPage(1);
+        </script>
+        </body></html>
+        
